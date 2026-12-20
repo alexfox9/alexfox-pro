@@ -4,8 +4,9 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  showDraftNotice?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, showDraftNotice = true } = Astro.props;
 const path = Astro.url.pathname;
 const links = [
   { href: '/', label: 'Home' },
@@ -34,7 +35,7 @@ const links = [
         </nav>
       </header>
       <main id="main" tabindex="-1">
-        <p class="draft">Local review · Content and visual direction in progress</p>
+        {showDraftNotice && <p class="draft">Local review · Content and visual direction in progress</p>}
         <slot />
       </main>
       <footer>

@@ -1,15 +1,15 @@
 ---
 import Layout from './Layout.astro';
 import '../styles/easypaste.css';
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; showDraftNotice?: boolean; }
+const { title, description, showDraftNotice } = Astro.props;
 const links = [
   { href: '/apps/easypaste/', label: 'Overview' },
   { href: '/apps/easypaste/support/', label: 'Help & Support' },
   { href: '/apps/easypaste/privacy/', label: 'Privacy' },
 ];
 ---
-<Layout title={title} description={description}>
+<Layout title={title} description={description} showDraftNotice={showDraftNotice}>
   <div class="ep">
     <div class="ep-navigation">
       <a class="ep-brand" href="/apps/easypaste/"><img src="/images/easypaste/icon.png" alt="" width="36" height="36" />EasyPaste</a>
