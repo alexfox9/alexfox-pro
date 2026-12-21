@@ -5,8 +5,10 @@ interface Props {
   title: string;
   description: string;
   showDraftNotice?: boolean;
+  appIcon?: string;
 }
-const { title, description, showDraftNotice = true } = Astro.props;
+const { title, description, showDraftNotice = true, appIcon } = Astro.props;
+const socialImage = appIcon ? new URL(appIcon, Astro.site ?? Astro.url).href : undefined;
 const path = Astro.url.pathname;
 const links = [
   { href: '/', label: 'Home' },
@@ -22,6 +24,16 @@ const links = [
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} — Alex</title>
+    {appIcon && socialImage && <>
+      <link rel="icon" href={appIcon} type="image/png" />
+      <meta property="og:type" content="website" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:alt" content="EasyPaste app icon" />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:image" content={socialImage} />
+    </>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

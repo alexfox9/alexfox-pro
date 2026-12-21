@@ -1,3 +1,5 @@
+import { easyPasteIcon } from './easypaste';
+
 export interface Project {
   id: string;
   title: string;
@@ -19,7 +21,7 @@ export const projects: Project[] = [
     category: 'macOS app',
     description: 'Clipboard history and reusable text for Mac. Keep earlier copies in History and save text cards in Note.',
     focus: 'A compact utility for keeping, finding, and reusing text across apps.',
-    icon: '/images/easypaste/icon.png',
+    icon: easyPasteIcon,
     productHref: '/apps/easypaste/',
     productStatus: 'In final testing',
     caseStudyStatus: 'Case study draft',
