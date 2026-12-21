@@ -2,137 +2,69 @@
 import Layout from '../../../layouts/Layout.astro';
 import EasyPasteScene from '../../../components/EasyPasteScene.astro';
 import EasyPasteScreenshot from '../../../components/EasyPasteScreenshot.astro';
-import { easyPasteIcon } from '../../../data/easypaste';
-const facts = [
-  ['My role', 'Product and interaction design'],
-  ['How I worked', 'Hands-on testing, Codex-assisted development'],
-  ['Platform', 'Native macOS app · tested in TestFlight'],
-];
-const chapters = [
-  ['copy-decision','01','Copy vs. paste'],
-  ['preview-decision','02','Quick Look'],
-  ['grouping-decision','03','What to keep'],
-  ['window-decision','04','Collapse View'],
-  ['evidence','05','Validation'],
-];
 ---
-<Layout title="EasyPaste case study" description="How Alex Fox designed a compact macOS clipboard tool around deliberate paste actions, interactive previews, and reusable text.">
+<Layout title="EasyPaste case study" description="How Alex made earlier copies easier to see, choose, and reuse without leaving the task at hand.">
   <a class="case-back" href="/work/">← All work</a>
-  <div class="case-hero">
-    <div>
-      <p class="case-brand"><img src={easyPasteIcon} width="42" height="42" alt="" /><span class="eyebrow">Case study / EasyPaste</span></p>
-      <h1>Make copied text easier to reuse</h1>
-      <p class="lead">A small native Mac app for keeping earlier copies, saving reusable notes, and making it obvious what will happen when you click.</p>
+  <div class="case-intro">
+    <p class="eyebrow"><span class="signal"></span> EasyPaste / Case study</p>
+    <h1>Keep earlier copies in sight.</h1>
+    <p class="lead">A clipboard manager designed around staying in the app you’re already using.</p>
+  </div>
+
+  <div id="problem" class="problem">
+    <p class="eyebrow">The problem</p>
+    <p>I’d copy a link, then a sentence, and have to go back for the link. Keeping a history helped, but it still interrupted my work if I had to switch windows to get to it.</p>
+  </div>
+
+  <section id="window-decision" class="decision decision--lead" aria-labelledby="window-title">
+    <div class="decision-copy">
+      <p class="eyebrow">01 / Keep it visible</p>
+      <h2 id="window-title">Bring History to the work.</h2>
+      <p>I added <strong>Always on top</strong> so I could see my clipboard history while working in a browser or another app, then pick text to copy or paste without having to bring EasyPaste back to the front.</p>
+      <p><strong>Collapse View</strong> makes room when I don’t need the full list.</p>
     </div>
     <EasyPasteScene />
-  </div>
-  <dl class="case-facts">
-    {facts.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
-  </dl>
+  </section>
 
-  <div class="case-layout">
-    <aside class="case-nav"><p class="eyebrow">In this case study</p><nav aria-label="Case study sections">
-      {chapters.map(([id, number, label]) => <a href={`#${id}`}><span aria-hidden="true">{number}</span>{label}</a>)}
-    </nav></aside>
-    <div class="case-body">
-      <section id="problem" aria-labelledby="problem-title">
-        <p class="eyebrow">Context</p>
-        <h2 id="problem-title">The last thing you copied isn’t always the thing you need.</h2>
-        <p>I would copy a link, then a sentence, and have to go back for the link. Clipboard history solved the first problem but introduced several more: which item was on the clipboard, would a click paste into another app, and could I keep an item without leaving the list?</p>
-        <p>The challenge was to support all three decisions in a narrow window without getting in the way of the app I was already using.</p>
-      </section>
-
-      <section id="copy-decision" aria-labelledby="copy-title">
-        <p class="eyebrow">01 / Interaction design</p>
-        <h2 id="copy-title">Separate copying from pasting.</h2>
-        <p>Copy changes the clipboard. Paste reaches into another app. In a window that sits beside other apps, those are different commitments. I kept single-click copy as the default, so a click doesn’t insert text elsewhere unless the person opts in.</p>
-        <div class="mode-grid">
-          <div><p class="eyebrow">Auto paste off</p><h3>One click copies</h3><p>Use <kbd>⌘V</kbd> in the destination app when you’re ready.</p></div>
-          <div><p class="eyebrow">Auto paste on</p><h3>One click selects</h3><p>Double-click to paste into the app you were using, if it can accept text.</p></div>
-        </div>
-        <p>Quick Look offers the action the list doesn’t: <strong>Copy</strong> when Auto paste is on, and <strong>Paste</strong> when it’s off. Direct paste uses macOS Accessibility permission; manual copy doesn’t. When a preview held focus and kept Paste from working, I changed the sequence to close it first and hand focus back. If EasyPaste can’t make that handoff, it can copy for a manual paste instead.</p>
-      </section>
-
-      <section id="preview-decision" aria-labelledby="preview-title">
-        <p class="eyebrow">02 / Interaction design</p>
-        <h2 id="preview-title">Put the controls where the full text is.</h2>
-        <p>A narrow list needs to truncate text, but previewing it has to lead somewhere. In early testing, the preview could disappear as I moved into it. Another approach put actions in a separate More menu, which took me away from the text I was deciding about.</p>
-        <p>I consolidated the actions in Quick Look. The side card is attached to its source row and stays available as you move over to read, select, copy, tag, pin, or save the clip. Moving the actions off each row also left more width for the text people scan.</p>
-        <EasyPasteScreenshot
-          name="quick-look"
-          alt="A truncated clipboard row expanded into an EasyPaste Quick Look card, with Pin, Copy, Add to Note and Tag beside the full paragraph."
-          caption="The final Quick Look attaches the paragraph and its actions to the source row." />
-      </section>
-
-      <section id="grouping-decision" aria-labelledby="grouping-title">
-        <p class="eyebrow">03 / Information architecture</p>
-        <h2 id="grouping-title">Give temporary and reusable text different homes.</h2>
-        <p>History captures text as you copy it. Note is for text you deliberately save and edit. I kept that distinction visible instead of making every recent clip look like something you were expected to organize.</p>
-        <p>Unpinned History expires after 48 hours by default; the user can shorten that window to 6, 12, or 24 hours. Pinning keeps a clip from expiring by age, and unpinning starts a fresh timer so a clip doesn’t vanish just as someone unpins it. If shortening the window would remove clips right away, EasyPaste asks first.</p>
-        <EasyPasteScreenshot
-          name="save-to-note"
-          alt="The Add to Note editor opens with clip text filled in, next to saved cards tagged Name, Phone, Email, and Address."
-          caption="A History clip can become a Note without typing it again. The person can edit the text or add a tag before saving." />
-      </section>
-
-      <section id="window-decision" aria-labelledby="window-title">
-        <p class="eyebrow">04 / Window behavior</p>
-        <h2 id="window-title">Keep useful text nearby without taking over the screen.</h2>
-        <p>I wanted EasyPaste beside my work, not on top of the content I was trying to read. Collapse View shrinks it to a rail. Early on, I triggered expansion just by moving the pointer across displays. A short dwell before expansion lets a passing pointer keep going without adding another setting.</p>
-        <p>The compact rail still shows clip badges and pins. The bottom status area lets you move the window without interacting with a clip.</p>
-        <EasyPasteScreenshot
-          name="collapse-view-and-trash"
-          alt="EasyPaste expanded next to the collapsed rail, showing the hover-to-expand area, instant Trash action, and draggable status area."
-          caption="The compact rail keeps clips within reach while leaving more room for the app behind it." />
-      </section>
-
-      <section id="evidence" aria-labelledby="evidence-title">
-        <p class="eyebrow">05 / Validation</p>
-        <h2 id="evidence-title">What I verified</h2>
-        <p>I tried these flows myself, gave feedback on working builds, and checked fixes in TestFlight. Codex assisted with implementation, debugging, and automated regression checks. The tests covered specific behaviors such as retention and row actions; they don’t measure ease of use or time saved.</p>
-        <div class="evidence-next"><h3>What I’d test next</h3><p>I’d observe first-time Mac users copying without Accessibility permission, saving a clip to Note, and moving between displays. I’d check whether they can explain what a click will do without reading Help.</p></div>
-      </section>
-
-      <div class="case-next">
-        <div><p class="eyebrow">See the product</p><h2>Explore EasyPaste for Mac</h2></div>
-        <a class="button button--light" href="/apps/easypaste/">Product and Help <span aria-hidden="true">→</span></a>
-      </div>
+  <section id="copy-decision" class="decision" aria-labelledby="copy-title">
+    <div class="decision-copy">
+      <p class="eyebrow">02 / Make paste deliberate</p>
+      <h2 id="copy-title">Picking text shouldn’t paste it by surprise.</h2>
+      <p>By default, a click copies the clip. With Auto paste on, a click only selects it; a double-click pastes into the app I was using.</p>
     </div>
+    <EasyPasteScreenshot name="click-and-paste" alt="Comparison of click actions with Auto paste off and on." caption="A separate gesture for pasting into another app." />
+  </section>
+
+  <section id="preview-decision" class="decision" aria-labelledby="preview-title">
+    <div class="decision-copy">
+      <p class="eyebrow">03 / Keep actions with the text</p>
+      <h2 id="preview-title">Show the rest of the clip when it matters.</h2>
+      <p>Long clips need more room than a row allows. I moved actions like Pin and Add to Note into Quick Look, beside the text they act on. The main list stays easy to scan.</p>
+    </div>
+    <EasyPasteScreenshot name="quick-look" alt="The EasyPaste history row opens a side card containing the full paragraph and its actions." caption="Read the clip and act on it in the same place." />
+  </section>
+
+  <div id="grouping-decision" class="case-end">
+    <p><strong>What to keep:</strong> History is temporary. Pin a clip to keep it in the list, or save it as a Note if it’s text you use often.</p>
+    <p id="evidence"><strong>How I checked it:</strong> I tested the flows in my own workspace and retested fixes in TestFlight. Codex helped with implementation and regression checks.</p>
+    <a class="text-link" href="/apps/easypaste/">Explore EasyPaste <span aria-hidden="true">↗</span></a>
   </div>
 </Layout>
 <style>
-  .case-back { display: inline-block; color: var(--muted); font-size: .93rem; font-weight: 620; margin-bottom: 22px; }
-  .case-hero { display: grid; grid-template-columns: 1fr minmax(0, .88fr); gap: clamp(22px,5vw,62px); align-items: center; }
-  .case-brand { display: flex; align-items: center; gap: 11px; }
-  .case-brand img { border-radius: 8px; }
-  .case-hero h1 { font-size: clamp(2.45rem, 5.3vw, 4.6rem); }
-  .case-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px 23px; border-block: 1px solid var(--line); padding: 22px 0; margin: 35px 0 0; }
-  .case-facts dt { color: var(--muted); font-size: .76rem; font-weight: 680; text-transform: uppercase; letter-spacing: .09em; }
-  .case-facts dd { margin: 3px 0 0; font-weight: 620; }
-  .case-layout { display: grid; grid-template-columns: 202px minmax(0, 1fr); gap: clamp(28px,5vw,68px); align-items: start; margin-top: clamp(32px,6vw,72px); }
-  .case-nav { position: sticky; top: 20px; padding: 16px 0; border-top: 1px solid var(--line); }
-  .case-nav nav { display: flex; flex-direction: column; gap: 2px; margin-top: 7px; }
-  .case-nav a { display: flex; gap: 8px; align-items: center; min-height: 38px; padding: 3px 0; font-size: .91rem; }
-  .case-nav a span { color: var(--accent); font-size: .7rem; min-width: 1.2rem; }
-  .case-body section { scroll-margin-top: 24px; margin-top: 49px; padding-top: 30px; border-top: 1px solid var(--line); }
-  .case-body section:first-child { margin-top: 0; padding-top: 0; border: none; }
-  .case-body h2 { margin: 8px 0 17px; max-width: 28ch; }
-  .case-body section > p:not(.eyebrow) { margin: 0 0 15px; }
-  .mode-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 18px 0; }
-  .mode-grid > div, .evidence-next { background: var(--soft); padding: 17px; border-radius: 13px; }
-  .mode-grid h3, .evidence-next h3 { margin: 6px 0; font-size: 1.12rem; }
-  .mode-grid p:not(.eyebrow), .evidence-next p { font-size: .94rem; color: var(--muted); }
-  .case-body kbd { font: inherit; font-weight: 680; }
-  .case-next { margin-top: 45px; background: var(--night); color: #fff; border-radius: 15px; padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-  .case-next h2 { font-size: 1.45rem; margin: 4px 0 0; }
-  .case-next .eyebrow { color: #decefa; }
-  @media(max-width: 810px) {
-    .case-hero, .case-layout { grid-template-columns: minmax(0,1fr); }
-    .case-nav { position: static; }
-    .case-nav nav { flex-direction: row; flex-wrap: wrap; gap: 1px 17px; }
-  }
-  @media(max-width: 520px) {
-    .case-facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .mode-grid { grid-template-columns: minmax(0,1fr); }
-  }
+  .case-back { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 16px; font-size: .92rem; }
+  .case-intro h1 { font-size: clamp(3rem, 8vw, 7rem); max-width: 13ch; }
+  .problem { display: grid; grid-template-columns: minmax(110px, .45fr) 1fr; gap: 10px 28px; border-block: 1px solid var(--line); margin-top: clamp(30px, 6vw, 70px); padding: 22px 0; }
+  .problem p:last-child { font-size: clamp(1.05rem, 2.2vw, 1.28rem); max-width: 54ch; }
+  .decision { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); align-items: center; gap: clamp(18px,5vw,66px); margin-top: clamp(28px,5vw,60px); padding-bottom: clamp(28px,5vw,60px); border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  .decision--lead { background: var(--night); color: white; border: 0; border-radius: 15px; padding: 0; gap: 0; overflow: hidden; }
+  .decision--lead .decision-copy { padding: clamp(23px, 4vw, 48px); }
+  .decision h2 { margin: .28em 0 .43em; font-size: clamp(1.75rem, 3.5vw, 3.15rem); }
+  .decision-copy p + p { margin-top: 10px; }
+  .decision--lead .eyebrow { color: var(--lime); }
+  .decision--lead p:not(.eyebrow) { color: #dde6de; }
+  .decision :global(.ep-screenshot) { margin: 0; }
+  .case-end { border-radius: 12px; background: var(--soft); padding: clamp(20px, 4vw, 42px); margin-top: 32px; display: grid; gap: 12px; }
+  .case-end a { justify-self: start; }
+  @media(max-width: 770px) { .decision { grid-template-columns: 1fr; } }
+  @media(max-width: 515px) { .problem { grid-template-columns: 1fr; } }
 </style>

@@ -1,16 +1,18 @@
-<section class="artwork" aria-label="A look at EasyPaste">
-  <div class="artwork-top"><span class="artwork-dot"></span> EASYPASTE <span class="artwork-index">MACOS</span></div>
-  <img class="art-history" src="/images/portfolio/quick-history.webp" width="612" height="824" alt="EasyPaste History with pinned clips, recent copies, and a selected paragraph." decoding="async" />
-  <img class="art-quick" src="/images/portfolio/quick-card.webp" width="922" height="208" alt="The selected paragraph opened in the Quick Look side card with item actions." decoding="async" />
-  <p class="artwork-caption">Native app capture · Fictional sample text</p>
-</section>
+<figure class="artwork">
+  <div class="underlay" aria-hidden="true">
+    <div class="chrome"><i></i><i></i><i></i></div>
+    <div class="sheet"><b></b><span></span><span></span><span></span><span></span></div>
+  </div>
+  <img class="art-history" src="/images/portfolio/quick-history.webp" width="612" height="824" alt="EasyPaste clipboard history floating over an illustrated workspace." decoding="async" />
+</figure>
 <style>
-  .artwork { isolation: isolate; position: relative; aspect-ratio: 1.2; min-width: 0; margin: 0; overflow: hidden; border-radius: 26px; background: #302641; color: #fff; background-image: radial-gradient(ellipse at 53% 72%, #644991, transparent 67%), radial-gradient(circle at 6% -25%, #59456e, transparent 49%); }
-  .artwork::after { content: ''; position: absolute; inset: 16% 9% 13% 8%; pointer-events: none; z-index: -1; mask-image: linear-gradient(#000,#0000); background-image: linear-gradient(#d7bffa12 1px,transparent 1px),linear-gradient(90deg,#d7bffa12 1px,transparent 1px); background-size: 34px 34px; }
-  .artwork-top { position: absolute; top: 6%; left: 6.5%; right: 6.5%; display: flex; align-items: center; gap: 8px; font-size: .68rem; font-weight: 650; letter-spacing: .13em; color: #f5ecff; }
-  .artwork-dot { width: 7px; height: 7px; border-radius: 100%; background: #ccb3ff; }
-  .artwork-index { margin-left: auto; }
-  .art-history { position: absolute; top: 16%; left: 10%; width: 43%; height: auto; border-radius: 10px; box-shadow: 0 14px 26px #100a1975; }
-  .art-quick { position: absolute; top: 66%; left: 50%; width: 45%; height: auto; border-radius: 5px; box-shadow: 0 13px 32px #0e06189a; }
-  .artwork-caption { position: absolute; bottom: 4%; left: 6.5%; color: #f5ecff; font-size: clamp(.62rem, 1.1vw, .77rem); }
+  .artwork { isolation: isolate; position: relative; aspect-ratio: 1.45; margin: 0; min-width: 0; overflow: hidden; background: #d8efac; background-image: radial-gradient(#74865952 1px, transparent 1px), linear-gradient(140deg,#edf6d9,#c2dc93); background-size: 17px 17px, auto; }
+  .underlay { position: absolute; inset: 17% 24% 15% 8%; border-radius: 12px; border: 1px solid #85986c99; background: #f8fbf2; overflow: hidden; box-shadow: 0 14px 34px #31452129; }
+  .chrome { display: flex; gap: 5px; background: #e3ecd4; padding: clamp(8px, 1.1vw, 13px); border-bottom: 1px solid #acbb9a; }
+  .chrome i { width: 6px; height: 6px; border-radius: 50%; background: #8b9e76; }
+  .sheet { padding: 13% 13%; display: grid; gap: clamp(6px, 1vw, 11px); }
+  .sheet b, .sheet span { display: block; height: 6px; width: 80%; background: #d9e3cc; border-radius: 3px; }
+  .sheet b { height: 12px; width: 49%; margin-bottom: 8px; background: #adbd9b; }
+  .sheet span:last-child { width: 52%; }
+  .art-history { position: absolute; top: 7%; right: 12%; height: 86%; width: auto; border-radius: 8px; box-shadow: 0 18px 37px #18290f59; }
 </style>

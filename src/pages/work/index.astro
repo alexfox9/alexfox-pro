@@ -2,15 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import SelectedWork from '../../components/SelectedWork.astro';
 ---
-<Layout title="Selected work" description="The design decisions behind EasyPaste and Text Select .click, two independent products by Alex Fox.">
+<Layout title="Selected work" description="The design behind two independent products by Alex.">
   <div class="page-intro">
-    <p class="eyebrow">Portfolio / Work</p>
-    <h1>Selected product work</h1>
-    <p class="lead">Two tools that started with an everyday frustration. EasyPaste saves text for reuse; Text Select makes it easier to select the text you want in the first place.</p>
+    <p class="eyebrow"><span class="signal"></span> Portfolio</p>
+    <h1>Selected work</h1>
   </div>
-  <section aria-labelledby="projects-heading" class="work-index">
-    <h2 id="projects-heading">Projects</h2>
-    <SelectedWork />
-  </section>
+  <SelectedWork />
 </Layout>
-<style>.work-index { margin-top: 40px; }.work-index > h2 { margin-bottom: 16px; font-size: 1.24rem; }</style>
