@@ -94,3 +94,21 @@
   .ep-callout { padding: 18px; }
   .ep th, .ep td { padding: 12px 8px; }
 }
+
+/* Real app captures: keep labels in selectable text and offer a larger image. */
+.ep-hero > * { min-width: 0; }
+.ep-hero-shot {
+  margin: 0; padding: 30px 18px 16px; text-align: center; border-radius: 14px;
+  background: linear-gradient(145deg, #f1edfa, #e5edf9);
+}
+.ep-hero-shot img {
+  display: block; width: min(100%, 306px); height: auto; margin-inline: auto;
+  border-radius: 13px; box-shadow: 0 13px 24px #27255133;
+}
+.ep-screenshot { margin: 24px 0; max-width: 100%; }
+.ep-screenshot > a, .ep-screenshot img { display: block; }
+.ep-screenshot img {
+  width: 100%; height: auto; border: 1px solid var(--ep-line); border-radius: 12px;
+}
+.ep-screenshot figcaption { margin-top: 10px; }
+.ep-screenshot figcaption a { white-space: normal; }

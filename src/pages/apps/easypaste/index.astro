@@ -1,6 +1,5 @@
 ---
 import EasyPasteLayout from '../../../layouts/EasyPasteLayout.astro';
-import EasyPasteExample from '../../../components/EasyPasteExample.astro';
 ---
 <EasyPasteLayout title="EasyPaste for Mac" description="Keep copied text handy. Save text you use often in Note, then find and reuse it with EasyPaste for Mac.">
   <div class="ep-hero">
@@ -9,10 +8,13 @@ import EasyPasteExample from '../../../components/EasyPasteExample.astro';
       <h1>Copied once.<br />Handy when you need it.</h1>
       <p class="lead">EasyPaste keeps copied text in <strong>History</strong> and lets you save text you use often in <strong>Note</strong>.</p>
       <p>For the replies, links, and little pieces of text you reach for throughout the day.</p>
-      <div class="actions"><a class="ep-button" href="/apps/easypaste/support/#first-steps">Learn how it works <span aria-hidden="true">&nbsp;→</span></a><a href="#everyday">Explore everyday uses</a></div>
-      <div class="ep-release"><span class="ep-status">In final testing</span><p class="ep-small">Mac App Store submission is planned. Availability is not confirmed.</p><p class="ep-small">Requires macOS Tahoe 26 or later and a Mac with Apple silicon. Pricing: to be confirmed.</p></div>
+      <div class="actions"><a class="ep-button" href="/apps/easypaste/support/#first-steps">Learn how it works <span aria-hidden="true">&nbsp;→</span></a><a href="/apps/easypaste/support/#history-note">See screenshots</a></div>
+      <div class="ep-release"><span class="ep-status">In final testing</span><p class="ep-small">Mac App Store submission is planned. Availability is not confirmed.</p><p class="ep-small">Requires macOS Tahoe 26 or later and a Mac with Apple silicon. Planned Mac App Store price: $4.99 USD, one-time purchase.</p></div>
     </div>
-    <div><EasyPasteExample /><p class="ep-asset-pending">Real app screenshot pending. This illustration shows the idea, not the exact interface.</p></div>
+    <figure class="ep-hero-shot">
+      <img src="/images/easypaste/screens/history-window.webp" alt="EasyPaste History in a narrow window, with pinned clips at the top and the current clipboard item marked in blue." width="612" height="824" decoding="async" />
+      <figcaption>EasyPaste History, shown with fictional sample text.</figcaption>
+    </figure>
   </div>
   <section class="ep-section" id="everyday" aria-labelledby="everyday-title">
     <p class="eyebrow">Small, everyday tasks</p><h2 id="everyday-title">Keep the useful bits close.</h2>
@@ -27,8 +29,8 @@ import EasyPasteExample from '../../../components/EasyPasteExample.astro';
     <div>
       <div class="ep-feature"><h3>History for what you copy</h3><p>Copied text appears in History. Unpinned items expire after the time you choose in Settings (48 hours by default). Pin important items to keep them from expiring or being removed when History fills up.</p></div>
       <div class="ep-feature"><h3>Note for what you choose to save</h3><p>Create and edit text cards. Drag them into the order that makes sense to you.</p></div>
-      <div class="ep-feature"><h3>Find a phrase, or just part of it</h3><p>Search text and Tags in the list you are viewing. Open a preview to read the full text, then select and copy the part you need.</p></div>
-      <div class="ep-feature"><h3>Choose when to paste</h3><p>Copy an item and paste with <kbd>⌘V</kbd>. Or turn on Auto paste and double-click to copy and paste into the app you were using.</p></div>
+      <div class="ep-feature"><h3>Find a phrase, or just part of it</h3><p>Search text and Tags in the list you are viewing. Right-click a History clip to open Quick Look, then select and copy the part you need. Very long previews can be shortened; copying or pasting the item uses its full text.</p></div>
+      <div class="ep-feature"><h3>Choose when to paste</h3><p>With Auto paste off, click once to copy and use <kbd>⌘V</kbd> in another app. With Auto paste on, one click selects without copying; double-click to paste into the app you were using. Direct paste needs macOS Accessibility permission.</p></div>
     </div>
   </section>
   <section class="ep-section ep-split" aria-labelledby="start-title">
@@ -37,7 +39,7 @@ import EasyPasteExample from '../../../components/EasyPasteExample.astro';
   </section>
   <section class="ep-section ep-split" aria-labelledby="compact-title">
     <div><p class="eyebrow">Fits beside your work</p><h2 id="compact-title">A little window.<br />Your own setup.</h2></div>
-    <div><p>Use <strong>Collapse View</strong> to shrink the window when you leave it. The <strong>toolbar pin</strong> keeps the window above other windows. It is separate from pinning a History item.</p><p>Choose Theme, Transparency, Show numbering, Show pin buttons, and other preferences in Settings.</p></div>
+    <div><p>Turn on <strong>Collapse View</strong> to shrink EasyPaste when you move the pointer away. Hover over the clips to expand it again. <strong>Always on top</strong> keeps EasyPaste above other app windows when you switch apps.</p><p>Drag the status area at the bottom to move the window. Click the gear to open Settings and change the theme, window color, transparency, retention time, or Auto paste.</p></div>
   </section>
   <section class="ep-section" aria-labelledby="privacy-title">
     <p class="eyebrow">Saved on your computer</p><h2 id="privacy-title">“Everything you save in EasyPaste stays only on your computer.”</h2>

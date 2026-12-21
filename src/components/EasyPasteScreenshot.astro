@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  caption: string;
+}
+const { name, alt, caption } = Astro.props;
+const base = `/images/easypaste/screens/${name}`;
+---
+<figure class="ep-screenshot">
+  <a href={`${base}-1920.webp`} aria-label={`View larger screenshot: ${caption}`}>
+    <img src={`${base}-960.webp`} srcset={`${base}-960.webp 960w, ${base}-1920.webp 1920w`} sizes="(max-width: 800px) calc(100vw - 40px), 720px" width="1920" height="1120" {alt} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{caption} <a href={`${base}-1920.webp`}>View larger screenshot</a></figcaption>
+</figure>
