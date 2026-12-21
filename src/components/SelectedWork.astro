@@ -1,0 +1,56 @@
+---
+import { easyPasteIcon } from '../data/easypaste';
+---
+<div class="work-projects">
+  <article class="feature-project">
+    <div class="project-visual">
+      <img src="/images/portfolio/note-window.webp" width="612" height="824" alt="Notes in EasyPaste with fictional contact details" loading="lazy" decoding="async" />
+      <span class="visual-tag">01 / MACOS</span>
+    </div>
+    <div class="feature-copy">
+      <div class="feature-name"><img src={easyPasteIcon} alt="" width="36" height="36" /><h3>EasyPaste</h3></div>
+      <p class="feature-headline">Make useful text easy to find and safe to reuse.</p>
+      <p class="feature-detail">A macOS clipboard tool shaped around the difference between copying text, pasting it, and keeping it for later.</p>
+      <div class="actions">
+        <a class="button" href="/work/easypaste/">Read the EasyPaste case study <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/apps/easypaste/">Product page</a>
+      </div>
+    </div>
+  </article>
+  <article class="companion-project">
+    <div class="companion-visual">
+      <img src="/images/textselect/icon.svg" alt="" width="34" height="34" loading="lazy" />
+      <span class="specimen" aria-hidden="true"><span>year-to-date</span></span>
+    </div>
+    <div>
+      <p class="eyebrow">02 / Browser extension</p>
+      <h3>Text Select .click</h3>
+      <p>Double-click to select a whole hyphenated term like “year-to-date” instead of stopping at the first hyphen.</p>
+      <a class="text-link" href="https://www.textselect.click/">Visit Text Select .click <span aria-hidden="true">↗</span></a>
+    </div>
+  </article>
+</div>
+<style>
+  .work-projects { display: grid; gap: 18px; }
+  .feature-project { display: grid; grid-template-columns: .9fr 1.1fr; border: 1px solid var(--line); border-radius: 23px; background: var(--white); overflow: hidden; }
+  .project-visual { background: linear-gradient(145deg,#dfd4f5,#eee6fa); display: grid; place-items: center; position: relative; min-height: 330px; padding: 35px 20px 0; overflow: hidden; }
+  .project-visual img { width: min(50%, 190px); height: auto; transform: translateY(9%); border-radius: 11px; box-shadow: 0 14px 32px #34284947; }
+  .visual-tag { position: absolute; top: 17px; left: 18px; font-size: .69rem; font-weight: 750; letter-spacing: .11em; color: #493464; }
+  .feature-copy { min-width: 0; align-self: center; padding: clamp(21px, 4vw, 46px); }
+  .feature-name { display: flex; align-items: center; gap: 10px; }
+  .feature-name img { border-radius: 8px; }
+  .feature-headline { margin-top: 14px; max-width: 23ch; font-size: clamp(1.47rem, 2.9vw, 2.6rem); font-weight: 620; line-height: 1.14; letter-spacing: -.04em; }
+  .feature-detail { margin-top: 12px; color: var(--muted); }
+  .companion-project { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(18px, 4vw, 44px); background: #fff9; border: 1px solid var(--line); border-radius: 19px; padding: 18px 22px 18px 18px; }
+  .companion-visual { background: #e8eef7; min-height: 122px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 13px; padding: 12px; }
+  .specimen { padding: 3px 6px; border-radius: 4px; background: #ccdcfb; color: #1b3268; font-size: clamp(1rem, 3vw, 1.55rem); letter-spacing: -.035em; font-weight: 580; }
+  .companion-project h3 { margin: 4px 0 5px; }
+  .companion-project p:not(.eyebrow) { color: var(--muted); margin-bottom: 7px; }
+  @media(max-width:730px) {
+    .feature-project, .companion-project { grid-template-columns: minmax(0, 1fr); }
+    .project-visual { min-height: 235px; max-height: 265px; }
+    .project-visual img { width: min(49%, 168px); }
+    .companion-project { padding: 13px; }
+    .companion-project > div:last-child { padding: 0 6px 8px; }
+  }
+</style>

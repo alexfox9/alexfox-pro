@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="About" description="Alex Fox brings a cloud operations background and a hands-on approach to user experience design.">
+  <div class="about-grid">
+    <div class="page-intro">
+      <p class="eyebrow">About / Alex Fox</p>
+      <h1>I approach UX by looking closely at what happens.</h1>
+      <p class="lead">I came to design through cloud operations and technical support. Those jobs taught me to investigate what made someone get stuck and explain what they could do next.</p>
+    </div>
+    <aside class="about-card">
+      <p class="eyebrow">What I bring</p>
+      <ul><li>Interaction design for everyday tools</li><li>Hands-on testing and troubleshooting</li><li>Thinking across design and implementation</li></ul>
+    </aside>
+  </div>
+  <section class="about-body" aria-labelledby="independent">
+    <h2 id="independent">Learning by building</h2>
+    <p>I use independent products to practice the full design process: define the problem, make a working version, try it in my own workflow, and revise the details that still get in the way. In EasyPaste, I made the product and interaction decisions and tested builds. I used Codex to help implement changes, debug regressions, and write automated checks.</p>
+    <p>I’m interested in UX work where small interface decisions matter: desktop tools, browser workflows, and software that has to communicate clearly when something goes wrong.</p>
+    <div class="actions"><a class="button" href="/work/">Explore selected work <span aria-hidden="true">→</span></a></div>
+  </section>
+</Layout>
+<style>
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; align-items: end; gap: clamp(23px,7vw,80px); }
+  .about-card { background: var(--soft); border-radius: 20px; padding: 25px; }
+  .about-card ul { padding-left: 20px; margin-bottom: 0; }
+  .about-card li + li { margin-top: 7px; }
+  .about-body { display: grid; gap: 15px; max-width: 730px; }
+  @media(max-width: 790px) { .about-grid { grid-template-columns: 1fr; } }
+</style>

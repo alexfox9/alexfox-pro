@@ -1,15 +1,16 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectList from '../../components/ProjectList.astro';
+import SelectedWork from '../../components/SelectedWork.astro';
 ---
-<Layout title="Work" description="A place for Alex's UX case studies. Local review draft.">
-  <p class="eyebrow">Work</p>
-  <h1>Behind the decisions.</h1>
-  <p class="lead">Products I design and build, and the thinking that goes into them.</p>
-  <section aria-labelledby="projects-heading">
-    <h2 id="projects-heading">EasyPaste and Text Select</h2>
-    <p>I own the ideas, research, design, AI-assisted development, and testing for both products. EasyPaste has a first case-study draft; Text Select’s design story is in preparation.</p>
-    <ProjectList />
+<Layout title="Selected work" description="The design decisions behind EasyPaste and Text Select .click, two independent products by Alex Fox.">
+  <div class="page-intro">
+    <p class="eyebrow">Portfolio / Work</p>
+    <h1>Selected product work</h1>
+    <p class="lead">Two tools that started with an everyday frustration. EasyPaste saves text for reuse; Text Select makes it easier to select the text you want in the first place.</p>
+  </div>
+  <section aria-labelledby="projects-heading" class="work-index">
+    <h2 id="projects-heading">Projects</h2>
+    <SelectedWork />
   </section>
-  <div class="actions"><a href="/#contact">Contact & résumé</a><a href="/apps/">Browse the apps</a></div>
 </Layout>
+<style>.work-index { margin-top: 40px; }.work-index > h2 { margin-bottom: 16px; font-size: 1.24rem; }</style>

@@ -1,42 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProjectList from '../components/ProjectList.astro';
+import EasyPasteScene from '../components/EasyPasteScene.astro';
+import SelectedWork from '../components/SelectedWork.astro';
 ---
-<Layout title="UX portfolio" description="Alex's UX portfolio and independent apps. Local review draft.">
-  <aside class="development-notice" aria-label="Website status">
-    <strong>Website in development</strong>
-    <span>Content and design are in progress. This is not the final version.</span>
-  </aside>
-  <p class="eyebrow">UX portfolio</p>
-  <h1>I’m Alex.<br />I design and build software.</h1>
-  <p class="lead">I take products from idea and research through design, AI-assisted development, and testing.</p>
-  <div class="actions">
-    <a class="primary" href="/work/">Explore my work <span aria-hidden="true">→</span></a>
-    <a href="#contact">Contact & résumé</a>
+<Layout title="UX design portfolio" description="Alex Fox designs and builds independent software, with a focus on small interactions in everyday tools.">
+  <div class="home-hero">
+    <div class="home-copy">
+      <p class="eyebrow">Alex Fox / UX design portfolio</p>
+      <h1>Small interactions.<br /><em>Less guesswork.</em></h1>
+      <p class="lead">I design and build everyday tools. I’m interested in moments when people pause to ask: what will this click do?</p>
+      <div class="actions"><a class="button" href="/work/easypaste/">Read the EasyPaste case study <span aria-hidden="true">→</span></a></div>
+    </div>
+    <EasyPasteScene />
   </div>
-  <section aria-labelledby="work-heading">
-    <h2 id="work-heading">Selected product work</h2>
-    <p>Two products I’ve taken from my own ideas into working software. Explore the products and the decisions behind their design.</p>
-    <ProjectList />
-    <p><a href="/work/">More about the work <span aria-hidden="true">→</span></a></p>
+  <section id="work" aria-labelledby="selected-heading">
+    <div class="section-head"><p class="eyebrow">Portfolio</p><h2 id="selected-heading">Selected work</h2></div>
+    <SelectedWork />
   </section>
-  <section class="portfolio-contact" id="contact" aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Let’s talk about UX work.</h2>
-    <p class="pending-contact">Public contact details and a résumé will be added before the portfolio launches.</p>
+  <section class="approach" aria-labelledby="approach-heading">
+    <div><p class="eyebrow">About</p><h2 id="approach-heading">The way I work</h2></div>
+    <div><p>My background in cloud operations taught me to look closely at what happened, not just what should have happened. I bring that habit to UX: trace the friction, try a smaller change, then run the whole interaction again.</p><a class="text-link" href="/about/">More about me <span aria-hidden="true">→</span></a></div>
   </section>
 </Layout>
-
 <style>
-  .development-notice {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 10px 14px;
-    margin: 0 0 28px;
-    border-left: 2px solid #6b8060;
-    background: #edf0e8;
-    color: #394334;
-    font-size: 12px;
-    line-height: 1.5;
-  }
+  .home-hero { display: grid; grid-template-columns: 1fr minmax(0,1.03fr); align-items: center; gap: clamp(25px, 5vw, 62px); }
+  .home-copy { padding: 14px 0 17px; }
+  h1 { font-size: clamp(2.7rem, 5.65vw, 5rem); }
+  h1 em { font-family: var(--serif); color: var(--accent); font-weight: 400; letter-spacing: -.062em; }
+  .home-copy .lead { max-width: 42ch; }
+  .approach { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 46px; padding: clamp(22px, 5vw, 53px); border-radius: 23px; background: var(--soft); }
+  .approach h2 { margin-top: 6px; }
+  .approach p:not(.eyebrow) { margin-bottom: 13px; }
+  @media(max-width: 800px) { .home-hero, .approach { grid-template-columns: minmax(0,1fr); } .home-copy { padding-top: 0; } h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); } }
 </style>
