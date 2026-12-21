@@ -14,8 +14,9 @@ import SelectedWork from '../components/SelectedWork.astro';
   </section>
 </Layout>
 <style>
-  .portfolio-intro { padding: clamp(8px, 3vw, 40px) 0 clamp(10px, 3vw, 40px); }
-  h1 { font-size: clamp(2.8rem, 8vw, 7.35rem); max-width: 15ch; }
-  .home-work { margin-top: clamp(35px, 6vw, 75px); }
+  :global(main:has(.portfolio-intro)) { padding-top: clamp(38px, 5vw, 58px); }
+  .portfolio-intro { padding: 0 0 2px; }
+  h1 { font-size: clamp(2.7rem, 7.2vw, 6.35rem); max-width: 15ch; }
+  .home-work { margin-top: clamp(33px, 4.4vw, 55px); }
   @media (max-width: 540px) { .desktop-break { display: none; } }
 </style>
